@@ -1,14 +1,14 @@
 export const env = {
   // Supabase
-  supabaseUrl: "https://YOUR_PROJECT_REF.supabase.co",
-  supabaseAnonKey: "YOUR_SUPABASE_ANON_KEY",
+  supabaseUrl: import.meta.env.VITE_SUPABASE_URL,
+  supabaseAnonKey: import.meta.env.VITE_SUPABASE_ANON_KEY,
 
   // Raspberry Pi API
-  piApiBaseUrl: "http://YOUR_RASPBERRY_PI_IP:5000",
+  piApiBaseUrl: import.meta.env.VITE_PI_API_BASE_URL,
 
   // Camera
-  cameraStreamPath: "/video",
-  cameraCapturePath: "/video/capture",
+  cameraStreamPath: import.meta.env.VITE_CAMERA_STREAM_PATH || "/video",
+  cameraCapturePath: import.meta.env.VITE_CAMERA_CAPTURE_PATH || "/video/capture",
 };
 
-export const isSupabaseConfigured = true;
+export const isSupabaseConfigured = Boolean(env.supabaseUrl && env.supabaseAnonKey);
